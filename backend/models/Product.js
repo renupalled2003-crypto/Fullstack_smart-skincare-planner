@@ -10,6 +10,7 @@ const productSchema = new mongoose.Schema(
     },
     description: { type: String, required: true, trim: true, maxlength: 500 },
     purpose: { type: String, required: true, trim: true, maxlength: 300 },
+    imageUrl: { type: String, trim: true, maxlength: 1000, default: "" },
     suitableSkinTypes: {
       type: [{ type: String, enum: ["Normal", "Dry", "Oily", "Combination", "Sensitive"] }],
       default: []

@@ -8,6 +8,7 @@ import RoutinePage from "./pages/RoutinePage";
 import SkinProfile from "./pages/SkinProfile";
 import ProductGuide from "./pages/ProductGuide";
 import UserProfile from "./pages/UserProfile";
+import RecommendedProducts from "./pages/RecommendedProducts";
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/routine" element={<Protected><RoutinePage /></Protected>} />
           <Route path="/skin-profile" element={<Protected><SkinProfile /></Protected>} />
           <Route path="/products" element={<Protected><ProductGuide /></Protected>} />
+          <Route path="/recommendations" element={<Protected><RecommendedProducts /></Protected>} />
           <Route path="/profile" element={<Protected><UserProfile /></Protected>} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />

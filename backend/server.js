@@ -33,6 +33,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/routines", routineRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/skin-profile", skinProfileRoutes);
+app.use("/api/profile", skinProfileRoutes);
 app.use("/api/products", productRoutes);
 
 app.use((req, res) => {

@@ -7,7 +7,7 @@ import { isRoutineCompletedToday } from "../utils/routine";
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const [summary, setSummary] = useState({ routines: [], skinType: "Not sure", products: [] });
+  const [summary, setSummary] = useState({ routines: [], skinType: "Not analyzed", concerns: [], products: [] });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -15,19 +15,23 @@ export default function Dashboard() {
     let active = true;
     async function loadSummary() {
       try {
-        const [routines, profile] = await Promise.all([
+        const [routines, profile, recommended] = await Promise.all([
           apiRequest("/routines"),
-          apiRequest("/skin-profile")
+          apiRequest("/profile"),
+          apiRequest("/products/recommended")
         ]);
-        const query = profile?.skinType && profile.skinType !== "Not sure"
-          ? `?skinType=${encodeURIComponent(profile.skinType)}`
-          : "";
-        const products = await apiRequest(`/products${query}`);
+        const skinType = profile?.suggestedSkinType && profile.suggestedSkinType !== "Not sure"
+          ? profile.suggestedSkinType
+          : profile?.skinType && profile.skinType !== "Not sure" ? profile.skinType : "Not analyzed";
         if (active) {
           setSummary({
             routines,
-            skinType: profile?.skinType || "Not sure",
-            products: products.slice(0, 3)
+            skinType,
+            concerns: [
+              ...(Array.isArray(profile?.concerns) ? profile.concerns : []),
+              ...(profile?.additionalConcerns ? [profile.additionalConcerns] : [])
+            ],
+            products: recommended.recommendations || []
           });
         }
       } catch (requestError) {
@@ -88,9 +92,23 @@ export default function Dashboard() {
       {loading ? <p className="loading">Loading your saved skincare plan...</p> : (
         <>
           <section className="stats" aria-label="Your skincare summary">
-            <div><span className="stat-icon">♡</span><span><strong>{summary.skinType}</strong><small>Skin type</small></span></div>
+            <div><span className="stat-icon">♡</span><span><strong>{summary.skinType === "Not analyzed" ? summary.skinType : `${summary.skinType} Skin`}</strong><small>Suggested skin type</small></span></div>
+            <div><span className="stat-icon">✦</span><span><strong>{summary.products.length}</strong><small>Recommended products</small></span></div>
             <div><span className="stat-icon">✓</span><span><strong>{completedRoutines.length}/{summary.routines.length}</strong><small>Steps completed today</small></span></div>
             <div className="progress-stat"><span className="stat-icon">✿</span><span><strong>{progress}%</strong><small>Daily progress</small></span></div>
+          </section>
+
+          <section className="dashboard-concerns routine-card">
+            <div>
+              <span className="eyebrow">YOUR PROFILE</span>
+              <h2>Main skin concerns</h2>
+            </div>
+            {summary.concerns.length ? (
+              <div className="concern-chips">
+                {summary.concerns.map((concern, index) => <span className="chip" key={`${concern}-${index}`}>{concern}</span>)}
+              </div>
+            ) : <p className="muted-copy">No concerns selected yet.</p>}
+            <Link className="text-link" to="/skin-profile">Update skin profile <span aria-hidden="true">→</span></Link>
           </section>
 
           <div className="dashboard-heading">
@@ -104,14 +122,16 @@ export default function Dashboard() {
 
           <div className="dashboard-heading product-heading">
             <div><span className="eyebrow">A LITTLE INSPIRATION</span><h2>Recommended for you</h2></div>
-            <Link to="/products">Browse product guide</Link>
+            <Link to="/recommendations">View all recommended products</Link>
           </div>
           {summary.products.length ? (
             <div className="product-grid">
-              {summary.products.map(product => <ProductCard key={product._id} product={product} />)}
+              {summary.products.slice(0, 3).map(item => (
+                <ProductCard key={item.product._id} product={item.product} recommendationReason={item.reason} />
+              ))}
             </div>
           ) : (
-            <div className="empty-state">Product guide entries are not available yet. Seed the sample catalog from the backend setup instructions.</div>
+            <div className="empty-state">Analyze your skin profile to see suitable matches from the product catalog. <Link to="/skin-profile">Analyze my skin</Link></div>
           )}
 
           <nav className="quick-links" aria-label="Quick navigation">

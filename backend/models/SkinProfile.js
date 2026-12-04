@@ -1,10 +1,5 @@
 const mongoose = require("mongoose");
 
-const skinConcerns = [
-  "Acne", "Pimples", "Dark spots", "Pigmentation", "Dryness",
-  "Uneven skin tone", "Blackheads", "Wrinkles"
-];
-
 const skinProfileSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", unique: true, sparse: true, index: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -13,7 +8,22 @@ const skinProfileSchema = new mongoose.Schema({
     enum: ["Normal", "Dry", "Oily", "Combination", "Sensitive", "Not sure"],
     default: "Not sure"
   },
-  concerns: { type: [{ type: String, enum: skinConcerns }], default: [] },
+  suggestedSkinType: {
+    type: String,
+    enum: ["Normal", "Dry", "Oily", "Combination", "Sensitive", "Not sure"],
+    default: "Not sure"
+  },
+  analysisExplanation: { type: String, trim: true, maxlength: 500, default: "" },
+  skinFeelAfterWashing: { type: String, enum: ["Tight", "Normal", "Oily", ""], default: "" },
+  oilinessLevel: { type: String, enum: ["Within 2 hours", "By midday", "By evening", "Rarely", ""], default: "" },
+  drynessLevel: { type: String, enum: ["None", "Mild", "Moderate", "Severe", ""], default: "" },
+  concerns: { type: [{ type: String, trim: true, maxlength: 60 }], default: [] },
+  additionalConcerns: { type: String, trim: true, maxlength: 300, default: "" },
+  recommendations: [{
+    _id: false,
+    productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+    reason: { type: String, required: true, trim: true, maxlength: 300 }
+  }],
   ageGroup: {
     type: String,
     enum: ["Under 18", "18-24", "25-34", "35-44", "45-54", "55+", "Prefer not to say"],

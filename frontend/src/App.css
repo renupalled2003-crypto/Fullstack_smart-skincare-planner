@@ -128,7 +128,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .dashboard-hero p { max-width: 480px; color: #77696a; font-size: 14px; line-height: 1.7; }
 .dashboard-flower { position: absolute; right: 7%; color: #c9828b30; font-size: 180px; line-height: 1; }
 .hero-button { display: inline-flex; gap: 14px; align-items: center; margin-top: 12px; padding: 13px 18px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 22px 0 38px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin: 22px 0 20px; }
 .stats > div { display: flex; min-width: 0; align-items: center; gap: 13px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; background: white; }
 .stat-icon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: var(--rose-pale); color: var(--rose); font-size: 20px; }
 .stats strong { display: block; overflow-wrap: anywhere; font-size: 19px; }
@@ -147,6 +147,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .text-link { display: inline-flex; gap: 7px; align-items: center; margin-top: 8px; }
 .quick-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 10px; }
 .quick-links a { padding: 10px 14px; border: 1px solid var(--line); border-radius: 18px; background: white; color: var(--rose-dark); font-size: 12px; text-decoration: none; }
+.dashboard-concerns { display: grid; grid-template-columns: minmax(160px, .7fr) 2fr auto; align-items: center; gap: 15px; }
+.dashboard-concerns h2 { margin: 5px 0 0; font-family: 'Playfair Display', serif; font-size: 19px; }
+.dashboard-concerns .concern-chips { margin: 0; }
+.dashboard-concerns .text-link { white-space: nowrap; }
 
 .content-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, .85fr); gap: 24px; margin-top: 24px; align-items: start; }
 .routine-card, .routine-form {
@@ -226,6 +230,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .routine-form .checkbox-option { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fffdfc; font-size: 11px; font-weight: 500; cursor: pointer; }
 .checkbox-option input { accent-color: var(--rose); }
 .success-message { color: #53724a; font-size: 12px; }
+.skin-analysis-form { max-width: 800px; margin: 24px auto; padding: 28px; }
+.skin-analysis-form .form-heading h2 { margin-top: 8px; }
+.skin-analysis-form .two-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+.skin-analysis-form .checkbox-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.skin-analysis-form .checkbox-option { min-height: 42px; }
+.analyze-button { min-height: 48px; font-size: 13px; letter-spacing: .2px; }
+.analysis-results { margin-top: 34px; }
+.analysis-result-card { padding: 28px; border: 1px solid #eddfef; border-radius: 22px; background: linear-gradient(130deg, #fff 0%, #fbf7ff 55%, #fff5f1 100%); box-shadow: var(--card-shadow); }
+.analysis-result-card > h2 { margin: 9px 0; color: #76608c; font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 36px); }
+.analysis-result-card > p { color: #75696b; font-size: 13px; line-height: 1.7; }
+.analysis-subsection { margin-top: 22px; }
+.analysis-subsection h3 { margin: 0 0 9px; color: #5b4e56; font-family: 'Playfair Display', serif; font-size: 18px; }
+.analysis-subsection p { margin: 0; color: #75696b; font-size: 12px; line-height: 1.7; }
+.concern-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.concern-chips .chip { padding: 6px 10px; background: #f0edf8; color: #76658f; }
+.analysis-disclaimer { margin: 22px 0 0 !important; padding-top: 14px; border-top: 1px solid #eee3ed; color: #9a8588 !important; font-size: 11px !important; }
+.recommendation-reason { margin-top: 12px !important; padding: 10px; border-radius: 10px; background: #faf6fd; color: #76658f !important; }
+.recommendation-reason strong { color: #68547e; }
 .disclaimer { margin: 24px 0; color: #9a8588; font-size: 11px; line-height: 1.6; }
 
 .product-filters {
@@ -241,6 +263,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .product-filters label { margin: 0; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; margin-top: 20px; }
 .product-card { display: flex; flex-direction: column; min-height: 270px; margin: 0; }
+.product-image { width: 100%; max-height: 190px; margin: -4px 0 16px; border-radius: 12px; object-fit: cover; background: #fbf5f3; }
 .product-card-top { display: flex; justify-content: space-between; align-items: center; }
 .category-label { padding: 6px 9px; border-radius: 14px; background: var(--lavender); color: #796b96; font-size: 10px; font-weight: 700; }
 .product-sparkle { color: var(--rose); font-size: 19px; }
@@ -265,6 +288,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .content-grid aside { order: -1; }
   .product-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-filters .search-field { grid-column: 1 / -1; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-concerns { grid-template-columns: 1fr; }
+  .dashboard-concerns .text-link { white-space: normal; }
+  .skin-analysis-form .checkbox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard-flower { right: 2%; font-size: 140px; }
 }
 @media (max-width: 560px) {
@@ -275,7 +302,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .dashboard-hero { min-height: 250px; padding: 30px 23px; }
   .dashboard-hero p { max-width: 80%; }
   .dashboard-flower { right: -24px; font-size: 105px; }
-  .stats { grid-template-columns: 1fr; gap: 9px; margin: 17px 0 30px; }
+  .stats { grid-template-columns: 1fr; gap: 9px; margin: 17px 0 20px; }
   .stats > div { padding: 12px 15px; }
   .routine-preview-grid { grid-template-columns: 1fr; }
   .dashboard-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
@@ -283,5 +310,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .product-filters .search-field { grid-column: auto; }
   .two-fields { grid-template-columns: 1fr; gap: 0; }
   .checkbox-grid { grid-template-columns: 1fr; }
+  .skin-analysis-form { padding: 19px; }
+  .skin-analysis-form .two-fields, .skin-analysis-form .checkbox-grid { grid-template-columns: 1fr; }
+  .analysis-result-card { padding: 21px; }
   .routine-card, .routine-form { padding: 17px; }
 }

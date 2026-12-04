@@ -1,6 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
+const SkinProfile = require("../models/SkinProfile");
+const { requireAuth } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 const categories = ["Cleanser", "Toner", "Serum", "Moisturizer", "Sunscreen", "Night cream"];
@@ -40,6 +42,35 @@ router.get("/", async (req, res) => {
   } catch (error) {
     console.error("Product search failed:", error.message);
     res.status(500).json({ message: "Could not load products" });
+  }
+});
+
+router.get("/recommended", requireAuth, async (req, res) => {
+  try {
+    const profile = await SkinProfile.findOne({ userId: req.user.id })
+      .select("suggestedSkinType skinType recommendations")
+      .lean();
+    if (!profile || !Array.isArray(profile.recommendations) || !profile.recommendations.length) {
+      return res.json({ skinType: profile?.suggestedSkinType || null, recommendations: [] });
+    }
+
+    const productIds = profile.recommendations.map(item => item.productId);
+    const products = await Product.find({ _id: { $in: productIds } }).lean();
+    const byId = new Map(products.map(product => [product._id.toString(), product]));
+    const recommendations = profile.recommendations
+      .map(item => ({
+        product: byId.get(item.productId.toString()),
+        reason: item.reason
+      }))
+      .filter(item => item.product);
+
+    res.json({
+      skinType: profile.suggestedSkinType || profile.skinType,
+      recommendations
+    });
+  } catch (error) {
+    console.error("Recommended product lookup failed:", error.message);
+    res.status(500).json({ message: "Could not load your recommended products" });
   }
 });
 
